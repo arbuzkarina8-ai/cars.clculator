@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Копим на машину</title>
+    <title>Калькулятор накоплений на авто</title>
     <link rel="stylesheet" href="style.css">
-    <!-- Подключаем Chart.js через CDN -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
@@ -13,7 +12,6 @@
         <h1>Копим на машину 🚗</h1>
         <p class="subtitle">Учитываем рост цен и доходность накоплений</p>
 
-        <!-- Блок ввода данных -->
         <div class="input-group">
             <label for="carPrice">Цена машины сейчас (₽)</label>
             <input type="number" id="carPrice" value="2000000" step="10000">
@@ -23,8 +21,12 @@
             <input type="number" id="savings" value="200000" step="10000">
         </div>
         <div class="input-group">
-            <label for="months">Срок накопления (месяцев)</label>
-            <input type="number" id="months" value="24" step="1">
+            <label for="salary">Зарплата в месяц (₽)</label>
+            <input type="number" id="salary" value="100000" step="5000">
+        </div>
+        <div class="input-group">
+            <label for="savePercent">Готовы откладывать (% от зарплаты)</label>
+            <input type="number" id="savePercent" value="30" min="1" max="100" step="5">
         </div>
         <div class="input-group">
             <label for="priceGrowth">Рост цен на авто (% в год)</label>
@@ -37,15 +39,14 @@
 
         <button id="calculateBtn">Рассчитать</button>
 
-        <!-- Блок результата -->
         <div id="result" class="result">
             <h2>Результат</h2>
-            <p>Вам нужно откладывать: <strong id="monthlyPayment">0</strong> ₽ в месяц</p>
+            <p>Срок накопления: <strong id="monthsResult">0</strong></p>
+            <p>Вы будете откладывать: <span id="monthlyPayment">0</span> ₽ в месяц</p>
             <p>Будущая цена машины: <span id="futurePrice">0</span> ₽</p>
             <p>Сколько накопится: <span id="futureSavings">0</span> ₽</p>
         </div>
 
-        <!-- Контейнер для графика -->
         <div class="chart-container">
             <canvas id="myChart"></canvas>
         </div>
